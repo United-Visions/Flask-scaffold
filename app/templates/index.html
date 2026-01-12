@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Home - AetherAgi Flask App{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto text-center">
+        <!-- Header -->
+        <div class="mb-12">
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">
+                Welcome to Flask App
+            </h1>
+            <p class="text-xl text-blue-300 font-semibold mb-2 flex items-center justify-center gap-2">
+                <span class="text-2xl">⚡</span> AetherAgi Generated App
+            </p>
+            <p class="text-gray-300 text-lg">
+                Blueprint Architecture • PWA-enabled • Beautiful UI
+            </p>
+        </div>
+
+        <!-- Install PWA Button -->
+        <div id="installBtn" class="mb-8 animate-pulse hidden">
+            <button
+                onclick="installPWA()"
+                class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg transform transition hover:scale-105"
+            >
+                📱 Install App to Your Device
+            </button>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition">
+                <div class="text-4xl mb-4">🏗️</div>
+                <h3 class="text-xl font-bold text-white mb-2">Blueprint Structure</h3>
+                <p class="text-gray-300 text-sm">
+                    Organized codebase with modular blueprints
+                </p>
+            </div>
+            
+            <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition">
+                <div class="text-4xl mb-4">🎨</div>
+                <h3 class="text-xl font-bold text-white mb-2">Tailwind CSS</h3>
+                <p class="text-gray-300 text-sm">
+                    Modern utility-first CSS framework
+                </p>
+            </div>
+            
+            <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition">
+                <div class="text-4xl mb-4">🚀</div>
+                <h3 class="text-xl font-bold text-white mb-2">API Routes</h3>
+                <p class="text-gray-300 text-sm">
+                    RESTful API endpoints ready to use
+                </p>
+            </div>
+            
+            <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition">
+                <div class="text-4xl mb-4">📱</div>
+                <h3 class="text-xl font-bold text-white mb-2">PWA Ready</h3>
+                <p class="text-gray-300 text-sm">
+                    Progressive Web App capabilities
+                </p>
+            </div>
+        </div>
+
+        <!-- Code Example -->
+        <div class="bg-gray-900/50 backdrop-blur-lg rounded-xl p-6 border border-gray-700 mb-8">
+            <p class="text-gray-300">
+                Edit <code class="bg-gray-800 px-3 py-1 rounded text-blue-400">app/templates/index.html</code> to customize
+            </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap justify-center gap-4">
+            <a
+                href="{{ url_for('main.about') }}"
+                class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition shadow-lg"
+            >
+                📖 Learn More
+            </a>
+            
+            <a
+                href="{{ url_for('api.health') }}"
+                class="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition shadow-lg"
+            >
+                🔌 API Status
+            </a>
+            
+            <a
+                href="https://flask.palletsprojects.com/"
+                target="_blank"
+                class="inline-flex items-center gap-2 bg-gray-700 hover:bg-gray-800 text-white font-semibold py-3 px-6 rounded-lg transition shadow-lg"
+            >
+                📚 Flask Docs
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
